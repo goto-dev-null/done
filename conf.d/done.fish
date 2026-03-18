@@ -88,9 +88,9 @@ function __done_get_focused_window_id
         and type -q jq
         niri msg --json focused-window | jq ".id"
     else if begin
-            test "$XDG_SESSION_DESKTOP" = gnome; and type -q gdbus
+            test "$XDG_SESSION_DESKTOP" = gnome; and type -q gdbus; and gnome-extensions list --user --enabled | string match window-calls-extended@hseliger.eu
         end
-        gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell --method org.gnome.Shell.Eval 'global.display.focus_window.get_id()'
+        gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell/Extensions/WindowsExt --method org.gnome.Shell.Extensions.WindowsExt.FocusPID
     else if type -q xprop
         and test -n "$DISPLAY"
         # Test that the X server at $DISPLAY is running
